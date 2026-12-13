@@ -1,0 +1,8 @@
+# Rust build artifacts
+/target
+
+# Built binaries
+/dist
+
+# Runtime logs
+*.log

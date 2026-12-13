@@ -1,0 +1,24 @@
+# Taste
+- Communicates in Indonesian (Bahasa Indonesia) and expects replies in Indonesian. Confidence: 0.7
+- Never uses emoji in any output. Confidence: 0.9
+- Never uses the em dash character (U+2014) in any output. Confidence: 0.9
+- Writes all code artifacts in English: identifiers, comments, docstrings, log messages, and commit messages. Confidence: 0.9
+- Comments must explain the reasoning behind code, never restate what the code already says, and must not read as AI-generated boilerplate. Confidence: 0.85
+- Wants project structure that stays flexible for future growth while avoiding over-engineering (applies Rule of Three, YAGNI). Confidence: 0.8
+- Defers technical decisions to the assistant: when offered options with a recommendation, prefers the assistant pick and commit the recommended choice rather than blocking on further questions. Confidence: 0.6
+- Keeps agent-generated artifacts (plans, task lists, rules, memory) inside `.mandor/`, not in the repo root; corrects the assistant when it proposes a root-level path like `tasks/plan.md`. Confidence: 0.6
+- Never includes a `Co-authored-by` trailer or any co-author credit in git commits, and wants any co-author configuration, commit template, trailer, or hook disabled or removed. Confidence: 0.95
+- Keeps API keys in environment variables (e.g. `EXA_API_KEY`) and expects configs to reference the env var instead of embedding the secret literal. Confidence: 0.7
+- Keeps CI minimal: prefers a build-on-push-to-`main` workflow that publishes an artifact, and rejects tag-triggered automated GitHub Release workflows as unnecessary. Confidence: 0.6
+- Wants to review generated release titles and message bodies in chat and approve them before the assistant creates the tag or publishes anything. Confidence: 0.6
+- Wants the `mandor` agent used as the default subagent for this project. Confidence: 0.9
+- Prefers Python projects distributed as a single standalone executable (PyInstaller onefile pattern) so end users don't need Python installed to run them. Confidence: 0.65
+- Wants the assistant to focus directly on the concrete target and stop broad, tangential investigation (hunting MCP configs across projects, cross-project scans, speculative web searches); when told "fokus ... langsung aja," narrow scope to the stated target. Confidence: 0.6
+- Prefers changes scoped to the specific target application rather than system-wide OS files; explicitly refuses patching System32 DLLs and pushes to patch the target executable directly instead. Confidence: 0.8
+- Dislikes rebuilding the standalone exe after every tiny edit during iteration; the full build cycle is too slow, so minimize repeated builds when debugging. Confidence: 0.6
+- Use Keenable MCP as the primary source for external search and research; prioritize it before other web search/fetch tools and rely on it very frequently and heavily, especially during planning. Confidence: 0.9
+- Requires entering plan mode and producing a thorough, mature plan before implementation on non-trivial changes ("pokoknya harus matang dulu planningnya"). Confidence: 0.75
+- Prefers a lean project directory: wants unused, junk, and legacy files deleted rather than left lying around, and asks whether each file is still used before removing it. Confidence: 0.75
+- Avoids hardcoded absolute paths in code; wants paths derived from the project root, environment variables, or auto-detection so the project stays portable. Confidence: 0.7
+- Cares about build artifact size; considers a ~60 MB executable too heavy and prefers lean, compact binaries. Confidence: 0.6
+- Prefers console output to be colorized; when rendering a banner, highlight the project brand name "Special Growtopia" in light blue. Confidence: 0.55
