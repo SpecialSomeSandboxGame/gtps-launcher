@@ -1,0 +1,56 @@
+name: Build and Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - name: Cache cargo build
+        uses: Swatinem/rust-cache@v2
+
+      - name: Build launcher
+        shell: pwsh
+        run: .\build_rust.ps1
+
+      - name: Read version
+        id: meta
+        shell: pwsh
+        run: |
+          $content = Get-Content crates/launcher/Cargo.toml -Raw
+          $version = [regex]::Match($content, '(?m)^version\s*=\s*"([^"]+)"').Groups[1].Value
+          "version=$version"                         | Add-Content -Path $env:GITHUB_OUTPUT
+          "tag=v$version-build.$env:GITHUB_RUN_NUMBER" | Add-Content -Path $env:GITHUB_OUTPUT
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: GTPS-Launcher
+          path: dist/GTPS-Launcher.exe
+          if-no-files-found: error
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: GTPS-Launcher ${{ steps.meta.outputs.version }} (build ${{ github.run_number }})
+          files: dist/GTPS-Launcher.exe
+          generate_release_notes: true
